@@ -3,7 +3,8 @@
 ## 제출 URL
 - GitHub: https://github.com/jiaebae/destat-lacture
 - UI: https://destat-ui-eight.vercel.app
-- Kairos SurveyFactory: 배포 주소 등록 필요 (지갑 주소와 다릅니다)
+- Kairos SurveyFactory: `0x3eF1F0D0CF477e15DD42215d58441DAB07d6a911`
+- Explorer: https://kairos.kaiascan.io/account/0x3eF1F0D0CF477e15DD42215d58441DAB07d6a911
 
 ## 구성
 - `contracts/`: SurveyFactory와 Survey Solidity 계약
@@ -35,7 +36,7 @@ npx hardhat keystore set SEPOLIA_PRIVATE_KEY
 npx hardhat ignition deploy ignition/modules/SurveyFactory.ts --network kairos
 ```
 배포가 완료되면 UI의 환경변수 `VITE_CHAIN_ID=1001`, `VITE_RPC_URL=https://public-en-kairos.node.kaia.io`, `VITE_SURVEY_FACTORY=배포한 계약 주소`를 설정하고 다시 배포합니다.
-현재 UI 배포는 완료됐지만 Kairos 계약 배포는 지갑 서명 오류로 미완료입니다. 외부 환경에서 설문 생성·응답을 사용하려면 이 설정을 완료해야 합니다.
+Kairos (Chain ID 1001)에 SurveyFactory가 배포되어 있습니다. UI는 위 주소에 연결합니다. MetaMask에서 Kairos를 선택하고 테스트 KAIA를 준비하세요. 계약의 최소 보상 풀은 50 KAIA, 1인당 최소 보상은 0.5 KAIA입니다. 기존 로컬 Hardhat 설문은 Kairos 목록에 포함되지 않습니다.
 
 ## 환경변수
 `destat-ui/.env.example`을 참고합니다. `DATABASE_URL`과 Supabase 서버 키는 Vercel 서버 환경변수에만 저장하고 Git 또는 클라이언트 번들에 넣지 않습니다.

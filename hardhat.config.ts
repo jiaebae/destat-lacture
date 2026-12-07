@@ -1,5 +1,9 @@
+import { existsSync } from "node:fs";
+import { loadEnvFile } from "node:process";
 import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
 import { configVariable, defineConfig } from "hardhat/config";
+
+if (existsSync(".env.local")) loadEnvFile(".env.local");
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin],

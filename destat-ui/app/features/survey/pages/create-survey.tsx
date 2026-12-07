@@ -120,7 +120,7 @@ export default function CreateSurvey({ loaderData }: Route.ComponentProps) {
     if (lock.current || pending) return;
     setError("");
     if (!account || !client) { setError("먼저 지갑을 연결해 주세요."); return; }
-    if (chainId !== appChain.id) { setError("설정된 네트워크로 변경해 주세요."); return; }
+    if (chainId !== appChain.id) { setError("Kairos 테스트넷으로 변경해 주세요."); return; }
     const form = new FormData(e.currentTarget);
     const file = form.get("image");
     if (!(file instanceof File) || !file.size || file.size > MAX_IMAGE_BYTES || !IMAGE_TYPES.includes(file.type)) {
@@ -135,7 +135,7 @@ export default function CreateSurvey({ loaderData }: Route.ComponentProps) {
     }));
     if (!title || !description || !/^[1-9]\d*$/.test(target) || !/^\d+(\.\d{1,18})?$/.test(pool)
       || !questions.length || questions.some(q => !q.question || !q.options.length || q.options.length > 256 || q.options.some(o => !o))) {
-      setError("제목·설명·질문·선택지와 목표 인원 및 ETH 금액을 확인해 주세요."); return;
+      setError("제목·설명·질문·선택지와 목표 인원 및 보상 금액을 확인해 주세요."); return;
     }
     lock.current = true; setBusy(true);
     try {
@@ -196,7 +196,7 @@ export default function CreateSurvey({ loaderData }: Route.ComponentProps) {
             </label>
             <label className="flex flex-col mb-4">
               <h1 className="font-bold mb-2">Reward Pool Size</h1>
-              <Input type="text" name="pool" placeholder="ex) 50(ETH)" />
+              <Input type="text" name="pool" placeholder={`ex) 50 (${appChain.nativeCurrency.symbol})`} />
             </label>
             <h1 className="font-bold">Questions</h1>
             {options.map((n, i) => (
