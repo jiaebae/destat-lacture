@@ -196,7 +196,7 @@ export default function CreateSurvey({ loaderData }: Route.ComponentProps) {
             </label>
             <label className="flex flex-col mb-4">
               <h1 className="font-bold mb-2">Reward Pool Size</h1>
-              <Input type="text" name="pool" placeholder={`ex) 50 (${appChain.nativeCurrency.symbol})`} />
+              <Input type="text" name="pool" placeholder={`ex) 10 (${appChain.nativeCurrency.symbol})`} />
             </label>
             <h1 className="font-bold">Questions</h1>
             {options.map((n, i) => (
