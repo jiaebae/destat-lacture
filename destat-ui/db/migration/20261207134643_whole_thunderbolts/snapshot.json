@@ -1,0 +1,211 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d6018388-fbb3-4c3b-98c0-0b66307bc7e7",
+  "prevIds": [
+    "0c063ed3-9ada-4b89-bf85-e2bba8e51933"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "answer"
+      ],
+      "writes": [
+        "s|tbl|public.answer",
+        "n|tbl|public.answer",
+        "e|tbl|public.answer",
+        "n|rel|public.answer",
+        "n|type|public.answer",
+        "n|rel|public.answer_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_rls",
+      "statementTarget": [
+        "table",
+        "public",
+        "survey"
+      ],
+      "writes": [
+        "s|rls|public.survey"
+      ],
+      "reads": [
+        "n|tbl|public.survey",
+        "n|sch|public"
+      ],
+      "sqlHash": "1395c124696f5573"
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "survey",
+        "finish"
+      ],
+      "writes": [
+        "s|col|public.survey.finish",
+        "n|col|public.survey.finish",
+        "e|col|public.survey.finish"
+      ],
+      "reads": [
+        "n|tbl|public.survey",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "answer"
+      ],
+      "writes": [
+        "s|fk|public.answer.answer_survey_id_survey_id_fkey",
+        "n|fk|public.answer.answer_survey_id_survey_id_fkey",
+        "e|fk|public.answer.answer_survey_id_survey_id_fkey",
+        "n|con|public.answer.answer_survey_id_survey_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.answer",
+        "n|sch|public",
+        "n|tbl|public.survey",
+        "n|sch|public",
+        "n|col|public.answer.survey_id",
+        "n|col|public.survey.id",
+        "e|uniqueness|public.survey.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "answer",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "answer",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "answer_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "answer",
+        "name": "answers",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "answer",
+        "name": "survey_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "survey",
+        "name": "finish",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "answer",
+        "name": "answer_survey_id_survey_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "survey_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "survey",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "answer",
+        "name": "answer_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "tables\u0000[\"public\",\"survey\"]",
+      "set": {
+        "isRlsEnabled": true
+      }
+    }
+  ]
+}

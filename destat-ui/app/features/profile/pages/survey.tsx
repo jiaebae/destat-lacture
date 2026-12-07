@@ -3,5 +3,5 @@ export function meta() {
 }
 
 export default function MySurvey() {
-  return <main><h1 className="text-base font-normal">My Survey</h1></main>;
+  return <section><h1 className="text-base font-normal">My surveys</h1></section>;
 }

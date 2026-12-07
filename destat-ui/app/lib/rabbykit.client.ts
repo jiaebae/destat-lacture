@@ -1,12 +1,11 @@
 import { createModal, getDefaultConfig } from "@rabby-wallet/rabbykit";
 import {
-  createConfig,
   disconnect,
   getAccount,
-  http,
   watchAccount,
-} from "@wagmi/core";
-import { hardhat, sepolia } from "@wagmi/core/chains";
+} from "wagmi/actions";
+import { createConfig, http } from "wagmi";
+import { appChain, rpcUrl } from "./chain";
 
 // The browser extension connection does not require a WalletConnect project ID.
 // Enable mobile WalletConnect only when a real project ID is configured.
@@ -16,10 +15,9 @@ export const config = createConfig(
   getDefaultConfig({
     appName: "DESTAT",
     projectId,
-    chains: [hardhat, sepolia],
+    chains: [appChain],
     transports: {
-      [hardhat.id]: http("http://127.0.0.1:8545"),
-      [sepolia.id]: http(),
+      [appChain.id]: http(rpcUrl),
     },
     ssr: true,
   }),

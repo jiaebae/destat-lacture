@@ -1,0 +1,120 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e8015c0c-7ec2-46d3-8d46-0d8170c60aaa",
+  "prevIds": [
+    "8001ba16-0840-48c7-9a4f-392d6c6954c3"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "daily_visit_event"
+      ],
+      "writes": [
+        "s|tbl|public.daily_visit_event",
+        "n|tbl|public.daily_visit_event",
+        "e|tbl|public.daily_visit_event",
+        "n|rel|public.daily_visit_event",
+        "n|type|public.daily_visit_event",
+        "n|rel|public.daily_visit_event_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "daily_visitor"
+      ],
+      "writes": [
+        "s|uq|public.daily_visitor.daily_visitor_day_start_key",
+        "n|uq|public.daily_visitor.daily_visitor_day_start_key",
+        "e|uq|public.daily_visitor.daily_visitor_day_start_key",
+        "n|con|public.daily_visitor.daily_visitor_day_start_key",
+        "n|rel|public.daily_visitor_day_start_key"
+      ],
+      "reads": [
+        "n|tbl|public.daily_visitor",
+        "n|sch|public",
+        "n|col|public.daily_visitor.day_start"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "daily_visit_event",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "daily_visit_event",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "daily_visit_event",
+        "name": "day_start",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "daily_visit_event",
+        "name": "daily_visit_event_pkey",
+        "columns": [
+          "request_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "daily_visitor",
+        "name": "daily_visitor_day_start_key",
+        "nameExplicit": false,
+        "columns": [
+          "day_start"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}
