@@ -17,7 +17,8 @@ export const config = createConfig(
     projectId,
     chains: [appChain],
     transports: {
-      [appChain.id]: http(rpcUrl),
+      31337: http(appChain.id === 31337 ? rpcUrl : "http://127.0.0.1:8545"),
+      1001: http(appChain.id === 1001 ? rpcUrl : "https://public-en-kairos.node.kaia.io"),
     },
     ssr: true,
   }),
